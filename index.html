@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yes or No</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Will You be my Girlfriend? 😘😘💕💕❤️❤️🥰😉😎</h2>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+
+  let yesSize = 16;
+  let clickCount = 0;
+
+  noBtn.addEventListener("click", () => {
+    // Increase Yes button size
+    yesSize += 5;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize / 2) + "px " + (yesSize) + "px";
+
+    // Change No button text
+    clickCount++;
+    noBtn.innerText = getFunnyText(clickCount);
+  });
+
+  yesBtn.addEventListener("click", () => {
+    // Show message below buttons
+    let message = document.getElementById("message");
+    if (!message) {
+      message = document.createElement("p");
+      message.id = "message";
+      message.style.marginTop = "20px";
+      message.style.fontSize = "18px";
+      message.style.color = "green";
+      document.querySelector(".container h2").insertAdjacentElement("afterend", message);
+    }
+
+    message.innerText = "Yes I got it ! I know You like me ! 😍💗 🎉";
+  });
+
+  function getFunnyText(count) {
+    const texts = [
+      "Are you sure?",
+      "Think again!",
+      "Last chance!",
+      "Really? 😅",
+      "Still no?",
+      "Why no?",
+      "Come on...",
+      "Don't be shy!",
+      "Moti Yes bol !"
+    ];
+
+    return texts[count % texts.length];
+  }
+</script>
+
+</body>
+</html>
